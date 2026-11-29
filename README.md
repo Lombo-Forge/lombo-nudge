@@ -85,7 +85,9 @@ Be aware before you rely on it:
 
 **Will an outage cause a flood of alerts?** No. If Seerr, Sonarr or Radarr cannot be read, the round is skipped.
 
-**Does it touch my library?** No. It only reads. The one exception is `retry`, which asks Sonarr or Radarr to remove a failed download or search again, and only with `DRY_RUN=false`.
+**Does it change anything?** It never touches your files, and by default it only reads. With `DRY_RUN=false`, three things change something:
+`retry` removes and blocklists a failed download and searches again; `DECLINE_AFTER_DAYS` (off by default) deletes requests
+from Seerr; `FALLBACK_TAG` (off by default) adds and removes a tag in Sonarr or Radarr and searches.
 
 **Can I get ntfy, Gotify or email?** Point the webhook at a bridge such as Apprise. The message is sent as JSON with the text under `content` and `text`.
 
