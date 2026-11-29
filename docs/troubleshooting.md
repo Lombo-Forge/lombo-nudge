@@ -24,7 +24,7 @@ addresses and keys before sharing the output.
 | `Sonarr/Radarr answers with this key: HTTP 401` | Wrong key for that app. |
 | `Sonarr/Radarr health: reports N error(s)` | The app itself has a problem (indexers, download client). Fix that first; LomboNudge will otherwise report downstream effects. |
 | `Jellyfin reachable` ok but `API key accepted` fails | The key was refused; create one in Dashboard > API Keys. |
-| `state file: cannot write` | Mount a writable folder at `/data` (`chown 999`) or change `LOMBO_NUDGE_STATE_FILE`. |
+| `state file: cannot write` | Mount a writable folder at `/data` (`sudo chown 999 data`) or change `LOMBO_NUDGE_STATE_FILE`. |
 
 ## Nothing is reported
 

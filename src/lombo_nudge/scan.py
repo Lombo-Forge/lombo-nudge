@@ -103,6 +103,16 @@ def _counts(kind: str, item: dict[str, Any], req: dict[str, Any]) -> tuple[int, 
     return (1 if item.get("hasFile") else 0), 1, bool(item.get("isAvailable", True))
 
 
+def _airing(kind: str, item: dict[str, Any], req: dict[str, Any]) -> bool:
+    """Does a requested season still have an episode to come?"""
+    wanted = {s.get("seasonNumber") for s in req.get("seasons") or []}
+    return kind == "tv" and any(
+        (s.get("statistics") or {}).get("nextAiring")
+        for s in item.get("seasons") or []
+        if not wanted or s.get("seasonNumber") in wanted
+    )
+
+
 def scan(
     seerr: Seerr,
     arrs: dict[str, Arr],
@@ -162,6 +172,7 @@ def scan(
             idle_h=(now - sigs[str(rid)][1]) / 3600,
             in_arr=item is not None,
             released=released,
+            airing=_airing(kind, item or {}, req),
             files=files,
             wanted=wanted,
             queue=queue,

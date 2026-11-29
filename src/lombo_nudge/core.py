@@ -10,6 +10,7 @@ from typing import Any
 
 # Seerr request status 2 = approved. Seerr media status 5 = available, 6 = blocklisted, 7 = deleted.
 REQUEST_APPROVED = 2
+MEDIA_PARTIAL = 4
 MEDIA_AVAILABLE = 5
 MEDIA_IGNORED = (6, 7)
 
@@ -83,6 +84,7 @@ class Facts:
     idle_h: float  # hours the file count has been unchanged
     in_arr: bool
     released: bool = True
+    airing: bool = False  # a requested season still has an episode to come
     files: int = 0
     wanted: int = 1
     queue: tuple[Queued, ...] = ()
@@ -138,6 +140,8 @@ def classify(f: Facts, rules: Rules = Rules()) -> Verdict:
     if f.files == 0:
         return _v("not_found") if old else _v("too_new")
     # All wanted files are in Sonarr/Radarr but Seerr does not say available.
+    if f.airing and f.media_status == MEDIA_PARTIAL:
+        return _v("waiting_release", "More episodes are still to air, so partly available is right.")
     if not old:
         return _v("too_new")
     if f.in_jellyfin is False:

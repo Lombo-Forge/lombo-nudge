@@ -39,7 +39,7 @@ Codes marked **stuck** are problems. The others are normal states, shown only wi
 | `not_checked` | no | The Sonarr or Radarr this request needs is not configured (a 4K movie needs the 4K Radarr; 4K shows are skipped), or Seerr gave no TVDB id for a show so it cannot be matched in Sonarr. |
 | `too_new` | no | Approved less than `LOMBO_NUDGE_SEARCH_AFTER_HOURS` ago, or a show with some episodes that is not yet old enough to worry about. |
 | `downloading` | no | A download is in the queue and moving (or finished and waiting for its normal import). |
-| `waiting_release` | no | The movie is not released yet (Radarr `isAvailable` is false). Nothing can be found before then. |
+| `waiting_release` | no | The movie is not released yet (Radarr `isAvailable` is false), so nothing can be found before then. Also a show whose aired episodes are all in, with more to come and Seerr saying partly available. |
 | `no_episode_list` | no | Sonarr knows no episodes for the request yet. Common for new anime; refresh the series in Sonarr. |
 | `not_found` | **yes** | Approved longer ago than the search window, nothing queued, no files: the indexers found nothing. Check indexers and the quality profile, or try `retry`. |
 | `missing_in_arr` | **yes** | Seerr approved it but Sonarr or Radarr does not have the title. Seerr's link to the app may be broken; check Seerr's settings for that app. |
@@ -67,7 +67,7 @@ The first match in this order is the answer:
 5. No episodes known: `no_episode_list`.
 6. Some but not all files: `partly_here` (or `too_new`).
 7. No files: `not_found` (or `too_new`).
-8. All files present: `not_in_jellyfin`, `seerr_out_of_sync` or `seerr_not_updated` (or `too_new`).
+8. All files present, a requested season still airing and Seerr saying partly available: `waiting_release`. Otherwise: `not_in_jellyfin`, `seerr_out_of_sync` or `seerr_not_updated` (or `too_new`).
 
 ## Alerts
 

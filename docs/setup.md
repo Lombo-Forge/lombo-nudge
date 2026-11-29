@@ -21,7 +21,7 @@ LomboNudge only needs to reach those services over HTTP. Put it on the same Dock
 ## Steps
 
 1. Copy `.env.example` to `.env` and fill in the URLs and keys for the services you use.
-2. Make the data folder writable by the container user: `mkdir data && chown 999 data`.
+2. Make the data folder writable by the container user: `mkdir data && sudo chown 999 data`.
 3. `docker compose -f compose.example.yaml up -d`.
 4. `docker compose -f compose.example.yaml exec lombo-nudge lombo-nudge doctor` and fix every `[FAIL]`.
 5. `... exec lombo-nudge lombo-nudge plan` to see what it finds. Nothing is sent or changed.
