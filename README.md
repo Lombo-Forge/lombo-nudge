@@ -77,7 +77,7 @@ Be aware before you rely on it:
 - **4K movies** are checked when you set `LOMBO_NUDGE_RADARR_4K_URL` and its key; without them they are skipped
   (`not_checked`). **4K shows are skipped**: a separate 4K Sonarr is not supported.
 - **Stalls need two rounds** to be noticed, and the state file must survive restarts (mount `/data`).
-- **`retry` removes and blocklists downloads.** The delete and search calls were ported as they were, but have not been run against a real instance here. Read the dry-run plan first.
+- **`retry` removes and blocklists downloads.** The delete and search calls were copied unchanged from an earlier private script this app was rewritten from, but have not been run against a real instance here. Read the dry-run plan first.
 - Webhook delivery was tested only against a fake receiver, not Discord or Slack.
 
 ## FAQ
