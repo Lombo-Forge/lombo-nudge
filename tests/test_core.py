@@ -4,6 +4,7 @@ import pytest
 
 from lombo_nudge import core
 from lombo_nudge.core import Facts, Queued, RetryItem, Rules, classify
+from lombo_nudge.scan import _airing
 
 
 def facts(**kw):
@@ -117,3 +118,23 @@ def test_out_of_sync_message_does_not_claim_seerr_says_not_available():
         text = core.REASONS[code][1]
         assert "partly available" in text
         assert "not available" not in text
+
+
+def test_a_season_still_airing_may_stay_partly_available():
+    done = {"kind": "tv", "wanted": 5, "files": 5, "age_h": 100}
+    assert classify(facts(**done, media_status=4, airing=True)).code == "waiting_release"
+    assert classify(facts(**done, media_status=4)).code == "seerr_not_updated"
+    assert classify(facts(**done, media_status=3, airing=True)).code == "seerr_not_updated"  # not partly: stale
+
+
+def test_airing_looks_only_at_the_requested_seasons():
+    item = {
+        "seasons": [
+            {"seasonNumber": 1, "statistics": {}},
+            {"seasonNumber": 2, "statistics": {"nextAiring": "2030-01-01T00:00:00Z"}},
+        ]
+    }
+    assert _airing("tv", item, {"seasons": [{"seasonNumber": 1}, {"seasonNumber": 2}]})
+    assert not _airing("tv", item, {"seasons": [{"seasonNumber": 1}]})
+    assert _airing("tv", item, {})  # no season list: the whole show
+    assert not _airing("movie", item, {})
