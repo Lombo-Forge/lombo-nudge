@@ -69,7 +69,9 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 
 Be aware before you rely on it:
 
-- **It has never been run against a real Seerr, Sonarr, Radarr or Jellyfin.** The tests use fake servers that return the shapes the code expects. The API shapes were taken from the code this was ported from (which ran against real servers for its own setup) and from the public API documentation. Newer or older versions may differ.
+- **It has run on one real server only** (Seerr, Sonarr and Radarr, including a 4K Radarr). Everything else is tested with fake servers that return the shapes the code expects. Newer or older versions may differ.
+- **A show still airing can be listed as `seerr_not_updated`** when all aired episodes are in but Seerr correctly says partly available.
+- **The fallback tag and the removal of requests that never arrive** have not yet been followed end to end on a real server.
 - **The Jellyfin lookup is the least certain part.** It asks `/Items` with `AnyProviderIdEquals=tmdb.<id>` (or `tvdb.<id>`); that filter format was not confirmed against a live server. If it misbehaves, remove the Jellyfin settings: the reason then falls back to `seerr_not_updated`.
 - **"Quality blocked" is a guess from message text** ("quality" or "not an upgrade" in the queue message). A release rejected earlier by the quality profile appears as `not_found`.
 - **4K movies** are checked when you set `LOMBO_NUDGE_RADARR_4K_URL` and its key; without them they are skipped
