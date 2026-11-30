@@ -70,7 +70,7 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 Be aware before you rely on it:
 
 - **It has run on one real server only** (Seerr, Sonarr and Radarr, including a 4K Radarr). Everything else is tested with fake servers that return the shapes the code expects. Newer or older versions may differ.
-- **The fallback tag and the removal of requests that never arrive** have not yet been followed end to end on a real server.
+- **The fallback tag** has not yet been followed end to end on a real server. **Removing a request that never arrives** has run on a throwaway Seerr (a movie missing from Radarr), not yet on a server in use.
 - **The Jellyfin lookup is the least certain part.** It asks `/Items` with `AnyProviderIdEquals=tmdb.<id>` (or `tvdb.<id>`); that filter format was not confirmed against a live server. If it misbehaves, remove the Jellyfin settings: the reason then falls back to `seerr_not_updated`.
 - **"Quality blocked" is a guess from message text** ("quality" or "not an upgrade" in the queue message). A release rejected earlier by the quality profile appears as `not_found`.
 - **4K movies** are checked when you set `LOMBO_NUDGE_RADARR_4K_URL` and its key; without them they are skipped
