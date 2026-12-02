@@ -24,6 +24,7 @@ $ lombo-nudge plan
 - [Install in a minute](#install-in-a-minute)
 - [Commands](#commands)
 - [Settings](#settings)
+- [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
 - [Contributing and licence](#contributing-and-licence)
@@ -64,6 +65,12 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 |---|---|---|
 | `LOMBO_NUDGE_API_TOKEN` | empty | The token `serve` requires on every request. Empty means `serve` refuses to start. At least 24 visible characters, no spaces (`openssl rand -hex 32`). |
 | `LOMBO_NUDGE_API_BIND` | `127.0.0.1:8095` | Where `serve` listens: an IP address and a port. `doctor` warns when it is not loopback. |
+
+## What stays the same in 1.x
+
+The command names and their options, the `LOMBO_NUDGE_*` setting names and what they mean, and the findings document and the retry calls in [docs/contracts.md](docs/contracts.md) will not change in
+1.x. New commands, settings and fields can be added, and a new setting has a default that keeps the old behaviour.
+Something that has to go is named in the release notes of the release before it is removed.
 
 ## What is not verified
 
