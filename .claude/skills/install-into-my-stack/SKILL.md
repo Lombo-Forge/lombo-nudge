@@ -21,3 +21,9 @@ Ask one question at a time and use the answers; never assume a layout.
    it for a request they pick.
 
 Say plainly that this has not been tested against every Seerr/Sonarr/Radarr version; `doctor` checks the basics.
+
+## More than the basic install
+
+If they want the stuck requests in their own dashboard with a Retry button: run `lombo-nudge serve` on a private network and follow `docs/contracts.md`, "How a page or panel uses this". Fit it to their project (their web framework, their compose file), add a test on their side, and
+end with that page's checks. Every connection between the apps and a dashboard is mapped in
+https://github.com/Lombo-Forge/lombo/blob/main/docs/integrate.md.
