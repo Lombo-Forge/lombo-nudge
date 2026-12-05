@@ -9,4 +9,4 @@ works with.
 ## Credits
 
 - Cinzel (type for the banner and icon artwork): SIL Open Font License 1.1.
-- Talks to Jellyfin, Seerr, Sonarr and Radarr over their HTTP APIs, as documented by those projects. No code from them is included.
+- Talks to Jellyfin (GPL-2.0), Seerr (MIT), Sonarr (GPL-3.0) and Radarr (GPL-3.0) over their HTTP APIs, as documented by those projects. No code from them is included.
