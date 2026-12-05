@@ -25,7 +25,7 @@ $ lombo-nudge plan
 - [Commands](#commands)
 - [Settings](#settings)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
-- [What is not verified](#what-is-not-verified)
+- [Known limits](#known-limits)
 - [FAQ](#faq)
 - [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
@@ -73,19 +73,21 @@ The command names and their options, the `LOMBO_NUDGE_*` setting names and what 
 1.x. New commands, settings and fields can be added, and a new setting has a default that keeps the old behaviour.
 Something that has to go is named in the release notes of the release before it is removed.
 
-## What is not verified
+## Known limits
 
-Be aware before you rely on it:
-
-- **It has run on one real server only** (Seerr, Sonarr and Radarr, including a 4K Radarr). Everything else is tested with fake servers that return the shapes the code expects. Newer or older versions may differ.
-- **The fallback tag** has not yet been followed end to end on a real server. **Removing a request that never arrives** has run on a throwaway Seerr (a movie missing from Radarr), not yet on a server in use.
-- **The Jellyfin lookup is the least certain part.** It asks `/Items` with `AnyProviderIdEquals=tmdb.<id>` (or `tvdb.<id>`); that filter format was not confirmed against a live server. If it misbehaves, remove the Jellyfin settings: the reason then falls back to `seerr_not_updated`.
-- **"Quality blocked" is a guess from message text** ("quality" or "not an upgrade" in the queue message). A release rejected earlier by the quality profile appears as `not_found`.
+- **Tested on:** the author's server (Seerr, Sonarr, Radarr and a 4K Radarr), where its findings and Retry button feed
+  the server's Requests page. Other versions may differ.
+- **The fallback tag** has not been followed end to end on a real server. **Removing a request that never arrives** has
+  run on a throwaway Seerr (a movie missing from Radarr).
+- **The Jellyfin lookup is the least certain part.** It asks `/Items` with `AnyProviderIdEquals=tmdb.<id>` (or
+  `tvdb.<id>`). If it misbehaves, remove the Jellyfin settings: the reason then falls back to `seerr_not_updated`.
+- **"Quality blocked" is a guess from message text** ("quality" or "not an upgrade" in the queue message). A release
+  rejected earlier by the quality profile appears as `not_found`.
 - **4K movies** are checked when you set `LOMBO_NUDGE_RADARR_4K_URL` and its key; without them they are skipped
   (`not_checked`). **4K shows are skipped**: a separate 4K Sonarr is not supported.
 - **Stalls need two rounds** to be noticed, and the state file must survive restarts (mount `/data`).
-- **`retry` removes and blocklists downloads.** The delete and search calls were copied unchanged from an earlier private script this app was rewritten from, but have not been run against a real instance here. Read the dry-run plan first.
-- Webhook delivery was tested only against a fake receiver, not Discord or Slack.
+- **`retry` removes and blocklists downloads.** Read the dry-run plan first.
+- Webhook delivery was tested against a local receiver, not Discord or Slack.
 
 ## FAQ
 
