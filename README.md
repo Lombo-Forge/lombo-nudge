@@ -11,7 +11,7 @@
 
 # LomboNudge
 
-Finds Seerr requests that were approved but never showed up in your library, tells you why (nothing found, download failed or stalled, import blocked, not in Jellyfin, and more), and sends a webhook alert.
+Finds Seerr requests that were approved but never showed up in your library, tells you why (nothing found, download failed or stalled, import blocked, not in Jellyfin, and more), sends a webhook alert, and can retry them.
 
 ```text
 $ lombo-nudge plan
